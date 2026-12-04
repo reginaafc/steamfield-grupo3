@@ -46,3 +46,12 @@ target/
 *.log
 temp/
 tmp/
+
+# Archivos sensibles prohibidos en la practica STEAMFIELD
+docker/.env
+secrets/
+backups/
+services/mqtt/passwd
+*.key
+*.pem
+*.crt
