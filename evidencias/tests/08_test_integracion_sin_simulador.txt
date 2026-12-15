@@ -1,0 +1,136 @@
+ Container steamfield_dashboard Running
+ Container steamfield_api Running
+ Container steamfield_db Running
+ Container steamfield_mqtt Running
+ Container steamfield_db Waiting
+ Container steamfield_mqtt Waiting
+ Container steamfield_mqtt Healthy
+ Container steamfield_db Healthy
+ Container steamfield_db_migrate Starting
+ Container steamfield_db_migrate Started
+ Container steamfield_db_migrate Waiting
+ Container steamfield_db_migrate Exited
+ Container steamfield_api Waiting
+ Container steamfield_api Healthy
+ Container steamfield_api Waiting
+ Container steamfield_dashboard Waiting
+ Container steamfield_dashboard Healthy
+ Container steamfield_api Healthy
+ Container docker-tests-run-574e2a46553a Creating
+ Container docker-tests-run-574e2a46553a Created
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.11
+rootdir: /tests
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+test_api_e2e.py::test_http_redirects_to_https PASSED                     [  2%]
+test_api_e2e.py::test_security_headers_present PASSED                    [  5%]
+test_api_e2e.py::test_docs_not_exposed PASSED                            [  8%]
+test_api_e2e.py::test_unauthenticated_rejected PASSED                    [ 11%]
+test_api_e2e.py::test_invalid_credentials PASSED                         [ 13%]
+test_api_e2e.py::test_invalid_token_rejected PASSED                      [ 16%]
+test_api_e2e.py::test_cors_unknown_origin_blocked PASSED                 [ 19%]
+test_api_e2e.py::test_viewer_cannot_control PASSED                       [ 22%]
+test_api_e2e.py::test_csrf_required_for_cookie_sessions PASSED           [ 25%]
+test_api_e2e.py::test_instructor_cannot_admin PASSED                     [ 27%]
+test_api_e2e.py::test_admin_can_read_audit PASSED                        [ 30%]
+test_api_e2e.py::test_registered_device_health_updates_registry PASSED   [ 33%]
+test_api_e2e.py::test_wrong_hardware_id_rejected_by_registry PASSED      [ 36%]
+test_api_e2e.py::test_invalid_payloads_rejected PASSED                   [ 38%]
+test_api_e2e.py::test_disabled_device_rejected PASSED                    [ 41%]
+test_api_e2e.py::test_command_roundtrip_with_ack PASSED                  [ 44%]
+test_api_e2e.py::test_command_rejected_by_device_is_recorded PASSED      [ 47%]
+test_api_e2e.py::test_ack_from_wrong_device_ignored PASSED               [ 50%]
+test_api_e2e.py::test_command_timeout_without_ack PASSED                 [ 52%]
+test_api_e2e.py::test_invalid_command_rejected_by_api PASSED             [ 55%]
+test_api_e2e.py::test_audit_trail_for_commands PASSED                    [ 58%]
+test_api_e2e.py::test_system_health_per_device PASSED                    [ 61%]
+test_mqtt_acl.py::test_anonymous_rejected_on_internal_listener PASSED    [ 63%]
+test_mqtt_acl.py::test_unknown_password_user_rejected PASSED             [ 66%]
+test_mqtt_acl.py::test_tls_listener_requires_client_certificate PASSED   [ 69%]
+test_mqtt_acl.py::test_self_signed_certificate_rejected PASSED           [ 72%]
+test_mqtt_acl.py::test_reactor_authenticates_with_its_certificate PASSED [ 75%]
+test_mqtt_acl.py::test_security_authenticates_with_its_certificate PASSED [ 77%]
+test_mqtt_acl.py::test_reactor_can_publish_own_telemetry PASSED          [ 80%]
+test_mqtt_acl.py::test_security_can_publish_own_telemetry PASSED         [ 83%]
+test_mqtt_acl.py::test_reactor_cannot_publish_as_security PASSED         [ 86%]
+test_mqtt_acl.py::test_security_cannot_publish_as_reactor PASSED         [ 88%]
+test_mqtt_acl.py::test_device_cannot_publish_commands PASSED             [ 91%]
+test_mqtt_acl.py::test_reactor_cannot_read_security_commands PASSED      [ 94%]
+test_mqtt_acl.py::test_device_cannot_subscribe_wildcards PASSED          [ 97%]
+test_mqtt_acl.py::test_backend_cannot_publish_telemetry PASSED           [100%]
+
+=============================== warnings summary ===============================
+test_mqtt_acl.py::test_tls_listener_requires_client_certificate
+  /usr/local/lib/python3.11/site-packages/_pytest/threadexception.py:82: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-11 (_thread_main)
+
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+      self.run()
+    File "/usr/local/lib/python3.11/threading.py", line 982, in run
+      self._target(*self._args, **self._kwargs)
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 3591, in _thread_main
+      self.loop_forever(retry_first_connection=True)
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 1756, in loop_forever
+      rc = self._loop(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 1164, in _loop
+      rc = self.loop_read()
+           ^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 1556, in loop_read
+      rc = self._packet_read()
+           ^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 2370, in _packet_read
+      command = self._sock_recv(1)
+                ^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 640, in _sock_recv
+      return self._sock.recv(bufsize)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/ssl.py", line 1308, in recv
+      return self.read(buflen)
+             ^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/ssl.py", line 1181, in read
+      return self._sslobj.read(len)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  ssl.SSLError: [SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2592)
+
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+test_mqtt_acl.py::test_self_signed_certificate_rejected
+  /usr/local/lib/python3.11/site-packages/_pytest/threadexception.py:82: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-12 (_thread_main)
+
+  Traceback (most recent call last):
+    File "/usr/local/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
+      self.run()
+    File "/usr/local/lib/python3.11/threading.py", line 982, in run
+      self._target(*self._args, **self._kwargs)
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 3591, in _thread_main
+      self.loop_forever(retry_first_connection=True)
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 1756, in loop_forever
+      rc = self._loop(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 1164, in _loop
+      rc = self.loop_read()
+           ^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 1556, in loop_read
+      rc = self._packet_read()
+           ^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 2370, in _packet_read
+      command = self._sock_recv(1)
+                ^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/site-packages/paho/mqtt/client.py", line 640, in _sock_recv
+      return self._sock.recv(bufsize)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/ssl.py", line 1308, in recv
+      return self.read(buflen)
+             ^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.11/ssl.py", line 1181, in read
+      return self._sslobj.read(len)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  ssl.SSLError: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:2592)
+
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 36 passed, 2 warnings in 87.00s (0:01:26) ===================
