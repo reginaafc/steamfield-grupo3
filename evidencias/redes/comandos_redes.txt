@@ -1,0 +1,13 @@
+Comandos ejecutados en Lorca (30/12/2026)
+
+10 - DNS interno desde backend_net
+sudo docker run --rm --network docker_backend_net alpine:3.20 sh -c 'apk add -q --no-cache bind-tools; grep nameserver /etc/resolv.conf; for h in api mqtt-broker; do echo "=== $h ==="; dig $h +noall +answer +stats; done'
+
+11 - db no accesible desde backend_net
+sudo docker run --rm --network docker_backend_net alpine:3.20 sh -c 'apk add -q --no-cache bind-tools; echo "=== DNS de db ==="; dig db +noall +comments +stats; echo "=== api:8000 (control) ==="; nc -zv -w 3 api 8000; echo "=== db 172.18.0.2:5432 ==="; nc -zv -w 3 172.18.0.2 5432 || echo "SIN CONEXION"'
+
+12 - data_net sin salida a Internet
+sudo docker run --rm --network docker_data_net alpine:3.20 sh -c 'echo "=== Rutas ==="; ip route; echo "=== ping db (control) ==="; ping -c 2 db; echo "=== ping 8.8.8.8 ==="; ping -c 3 -W 2 8.8.8.8; echo "=== traceroute 8.8.8.8 ==="; traceroute -m 5 -w 2 8.8.8.8'
+
+13 - puertos en escucha
+sudo ss -tulpn | cat
