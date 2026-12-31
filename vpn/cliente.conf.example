@@ -1,0 +1,9 @@
+# Sustituir el dominio y las claves en una copia fuera de Git.
+[Interface]
+Address = 10.8.0.2/32
+PrivateKey = <CLAVE_PRIVADA_PORTATIL>
+
+[Peer]
+PublicKey = <CLAVE_PUBLICA_ROUTER>
+Endpoint = vpn.example.org:51820
+AllowedIPs = 10.151.50.203/32

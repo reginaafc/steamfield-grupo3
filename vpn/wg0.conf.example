@@ -1,0 +1,9 @@
+# Router Linux. Plantilla sin claves reales.
+[Interface]
+Address = 10.8.0.1/24
+ListenPort = 51820
+PrivateKey = <CLAVE_PRIVADA_ROUTER>
+
+[Peer]
+PublicKey = <CLAVE_PUBLICA_PORTATIL>
+AllowedIPs = 10.8.0.2/32
